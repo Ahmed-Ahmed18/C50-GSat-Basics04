@@ -34,17 +34,34 @@ class Program
         //Write a method PrintBookTitle(string title) that prints "Book title: " + title.Call it with
         //"Clean Code".
 
-        PrintBookTitle("Clean Code");
+        //PrintBookTitle("Clean Code");
 
         #endregion
+
+        #region Question5
+        //Write a method AddBonusPages(int pages) that adds 50 to pages. Call it with a variable
+        //int pages = 400; and print pages afterward. What do you expect to see, and why?
+
+
+        // pages still 400 becuase we passed pages by value(pass by value)
+        int pages = 400;
+        AddBonusPages(pages);
+        Console.WriteLine(pages);
+        
+        #endregion
+
 
     }
     //static void PrintWelcomeMessage()
     //{
     //    Console.WriteLine("Welcome to the Library!");
     //}
-    static void PrintBookTitle(string title)
+    //static void PrintBookTitle(string title)
+    //{
+    //    Console.WriteLine("Book title: " + title);
+    //}
+    static int AddBonusPages(int pages)
     {
-        Console.WriteLine("Book title: " + title);
+        return pages += 50;
     }
 }
