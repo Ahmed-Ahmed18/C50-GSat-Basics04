@@ -83,14 +83,31 @@ class Program
         //new array { 10.0, 12.5, 15.0 }.Call it with your prices array and print prices.Length
         //afterward.
 
-        double[] prices = {25.0,3.5,14.75};
+        //double[] prices = {25.0,3.5,14.75};
 
-        ReplaceArray(ref prices);
-        foreach (double value in prices)
+        //ReplaceArray(ref prices);
+        //foreach (double value in prices)
+        //{
+        //    Console.WriteLine(value);
+        //}
+        //Console.WriteLine(prices.Length);
+
+        #endregion
+
+
+        #region Question9
+        //Write a method bool TryGetPrice(string title, out double price) that returns true and sets
+        //price to 25.5 if title is "Clean Code", otherwise returns false and sets price to 0.Call it 2 and print the price if found
+
+        if(TryGetPrice("Clean Code",out double price))
         {
-            Console.WriteLine(value);
+            Console.WriteLine("Price: " + price);
         }
-        Console.WriteLine(prices.Length);
+        else
+        {
+            Console.WriteLine("Book Not Found");
+        }
+
 
         #endregion
 
@@ -123,8 +140,19 @@ class Program
     //    return pages += 50;
     //}
 
-    static void ReplaceArray(ref double[] prices)
+    //static void ReplaceArray(ref double[] prices)
+    //{
+    //    prices = new double[] {10.0, 12.5, 15.0 };
+    //}
+
+    static bool TryGetPrice(string title, out double price)
     {
-        prices = new double[] {10.0, 12.5, 15.0 };
+        if(title=="Clean Code")
+        {
+            price = 25.5;
+            return true;
+        }
+        price = 0; 
+        return false;
     }
 }
