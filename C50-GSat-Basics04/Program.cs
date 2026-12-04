@@ -57,12 +57,26 @@ class Program
         //see, and why?
 
         // prices[0] will become == 20.5 because we passed reference type double[] by value
-        double[] prices = { 25.5, 40.0 };
-        ApplyDiscount(prices);
-        Console.WriteLine(prices[0]);
+        //double[] prices = { 25.5, 40.0 };
+        //ApplyDiscount(prices);
+        //Console.WriteLine(prices[0]);
 
 
         #endregion
+
+        #region Question7
+        //Rewrite the method from question 5 as AddBonusPagesByRef(ref int pages) using ref.
+        //Call it and print pages afterward. How is the result different from question 5 ?
+
+        // yes result different = 450 becuase we passed value type (int) by reference
+
+        int pages = 400;
+        AddBonusPages(ref pages);
+        Console.WriteLine(pages);
+
+
+        #endregion
+
 
 
 
@@ -79,8 +93,12 @@ class Program
     //{
     //    return pages += 50;
     //}
-    static double ApplyDiscount(double[] prices)
+    //static double ApplyDiscount(double[] prices)
+    //{
+    //    return prices[0] -= 5.0;
+    //}
+    static int AddBonusPages(ref int pages)
     {
-        return prices[0] -= 5.0;
+        return pages += 50;
     }
 }
