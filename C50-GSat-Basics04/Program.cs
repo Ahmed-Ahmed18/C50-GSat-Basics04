@@ -1,4 +1,5 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using System.Drawing;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 class Program
 {
@@ -70,10 +71,26 @@ class Program
 
         // yes result different = 450 becuase we passed value type (int) by reference
 
-        int pages = 400;
-        AddBonusPages(ref pages);
-        Console.WriteLine(pages);
+        //int pages = 400;
+        //AddBonusPages(ref pages);
+        //Console.WriteLine(pages);
 
+
+        #endregion
+
+        #region Question8
+        //Write a method ReplaceArray(ref double[] prices) that replaces prices entirely with a
+        //new array { 10.0, 12.5, 15.0 }.Call it with your prices array and print prices.Length
+        //afterward.
+
+        double[] prices = {25.0,3.5,14.75};
+
+        ReplaceArray(ref prices);
+        foreach (double value in prices)
+        {
+            Console.WriteLine(value);
+        }
+        Console.WriteLine(prices.Length);
 
         #endregion
 
@@ -85,20 +102,29 @@ class Program
     //{
     //    Console.WriteLine("Welcome to the Library!");
     //}
+
     //static void PrintBookTitle(string title)
     //{
     //    Console.WriteLine("Book title: " + title);
     //}
+
     //static int AddBonusPages(int pages)
     //{
     //    return pages += 50;
     //}
+
     //static double ApplyDiscount(double[] prices)
     //{
     //    return prices[0] -= 5.0;
     //}
-    static int AddBonusPages(ref int pages)
+
+    //static int AddBonusPages(ref int pages)
+    //{
+    //    return pages += 50;
+    //}
+
+    static void ReplaceArray(ref double[] prices)
     {
-        return pages += 50;
+        prices = new double[] {10.0, 12.5, 15.0 };
     }
 }
